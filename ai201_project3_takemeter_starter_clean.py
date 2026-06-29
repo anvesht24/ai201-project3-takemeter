@@ -300,12 +300,16 @@ for i, idx in enumerate(wrong_idx[:15]):
     print(f"Predicted: {pred_label}  (confidence: {confidence:.2f})")
     print()
 
-"""---
-## Section 5: Baseline Classifier (Groq)
+# Print label + confidence for a sample of posts (correct and incorrect), for demo video
+print("Sample classifications with confidence:\n")
+for i in range(len(ft_pred_ids)):
+    true_label = ID_TO_LABEL[ft_true_ids[i]]
+    pred_label = ID_TO_LABEL[ft_pred_ids[i]]
+    confidence = ft_probs[i][ft_pred_ids[i]]
+    correct = "CORRECT" if true_label == pred_label else "WRONG"
+    print(f"[{correct}] True: {true_label:20s} Predicted: {pred_label:20s} Confidence: {confidence:.1%}")
 
-Runs your zero-shot baseline using `llama-3.3-70b-versatile`.  
-You need to write the classification prompt using your label definitions.
-"""
+"""+"""
 
 from groq import Groq
 
